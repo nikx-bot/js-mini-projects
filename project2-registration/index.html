@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Registration</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- ── Registration Form ── -->
+    <section class="form-section">
+      <div class="form-card">
+        <div class="form-header">
+          <h1>Create Account</h1>
+          <p>Fields marked <span class="required-star">*</span> are required.</p>
+        </div>
+
+        <div class="form-grid">
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="f_first">First Name <span class="required-star">*</span></label>
+            <input type="text" id="f_first" placeholder="Jane" autocomplete="given-name" />
+            <span class="err-msg" id="e_first"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="f_last">Last Name <span class="required-star">*</span></label>
+            <input type="text" id="f_last" placeholder="Doe" autocomplete="family-name" />
+            <span class="err-msg" id="e_last"></span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group full">
+            <label for="f_email">Email Address <span class="required-star">*</span></label>
+            <input type="email" id="f_email" placeholder="jane@example.com" autocomplete="email" />
+            <span class="err-msg" id="e_email"></span>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="f_phone">Phone Number</label>
+            <input type="tel" id="f_phone" placeholder="+91 98765 43210" autocomplete="tel" />
+            <span class="err-msg"></span>
+          </div>
+
+          <!-- DOB -->
+          <div class="form-group">
+            <label for="f_dob">Date of Birth</label>
+            <input type="date" id="f_dob" />
+            <span class="err-msg"></span>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-group">
+            <label for="f_gender">Gender</label>
+            <select id="f_gender">
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Non-binary">Non-binary</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+            <span class="err-msg"></span>
+          </div>
+
+          <!-- Country -->
+          <div class="form-group">
+            <label for="f_country">Country <span class="required-star">*</span></label>
+            <select id="f_country">
+              <option value="">Select country</option>
+              <option value="India">India</option>
+              <option value="United States">United States</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Canada">Canada</option>
+              <option value="Australia">Australia</option>
+              <option value="Germany">Germany</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="err-msg" id="e_country"></span>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group full">
+            <label for="f_pass">Password <span class="required-star">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="f_pass" placeholder="Minimum 8 characters" autocomplete="new-password" />
+              <button type="button" class="eye-btn" id="togglePass" title="Show/hide password">&#128065;</button>
+            </div>
+            <div class="strength-bar-wrap" id="strengthWrap">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <span class="err-msg" id="e_pass"></span>
+          </div>
+
+          <div class="form-group full">
+            <label for="f_pass2">Confirm Password <span class="required-star">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="f_pass2" placeholder="Repeat password" autocomplete="new-password" />
+              <button type="button" class="eye-btn" id="togglePass2" title="Show/hide password">&#128065;</button>
+            </div>
+            <span class="err-msg" id="e_pass2"></span>
+          </div>
+
+        </div><!-- /.form-grid -->
+
+        <div class="form-footer">
+          <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+          <button type="button" class="btn-primary"   id="submitBtn">Register</button>
+        </div>
+      </div><!-- /.form-card -->
+    </section>
+
+    <!-- ── Database Viewer ── -->
+    <section class="db-section">
+      <div class="db-header">
+        <h2>Registered Users <span class="db-count" id="dbCount">0 records</span></h2>
+        <button type="button" class="btn-danger-sm" id="clearDbBtn">Clear All</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="db-table" id="dbTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Country</th>
+              <th>Registered</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="dbBody">
+            <tr class="empty-row">
+              <td colspan="7">No users registered yet. Fill in the form above.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div><!-- /.page-wrapper -->
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Color Changer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>Background Color Changer</h1>
+    <p class="subtitle">Click any swatch, pick a custom color, or go random.</p>
+
+    <!-- Live preview -->
+    <div class="stage-wrapper">
+      <div class="stage-canvas" id="stageCanvas">
+        <span class="stage-label" id="stageLabel">Midnight</span>
+      </div>
+      <div class="stage-meta">
+        <span class="hex-badge" id="hexBadge">#1a1a2e</span>
+        <span class="color-name-tag" id="colorTag">Midnight</span>
+      </div>
+    </div>
+
+    <!-- Preset palette -->
+    <p class="section-label">Quick Palette</p>
+    <div class="palette-grid" id="paletteGrid"></div>
+
+    <!-- Custom color -->
+    <p class="section-label">Custom Color</p>
+    <div class="ctrl-row">
+      <input type="color" id="colorPicker" value="#1a1a2e" title="Pick a color" />
+      <input type="text"  id="hexInput"    value="#1a1a2e" placeholder="#rrggbb" maxlength="7" />
+      <button id="applyBtn">Apply</button>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-row">
+      <button id="randomBtn">&#127922; Random</button>
+      <button id="clearBtn">Clear History</button>
+    </div>
+
+    <!-- History -->
+    <p class="section-label">History</p>
+    <div class="history-strip" id="historyStrip"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
